@@ -1,0 +1,110 @@
+:root{
+    --borderColor: rgba(182, 182, 182, 0.7)
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+img{
+    width: 200px;
+}
+.box{
+    border: solid 1px var(--borderColor);
+    border-radius: 10px;
+    display: flex;
+    max-height: 70vh;
+}
+.box__item{
+    padding: 10px;
+}
+.box__info{
+    padding: 0;
+    width: 40vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    justify-items: stretch;
+}
+ul{
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    padding: 0; margin: 0;
+}
+li{
+    flex-grow: 1;
+    padding: 10px;
+    min-height: 20px;
+    transition-duration: 0.3s;
+}
+li:hover{
+    background-color: rgb(242, 244, 248);
+    font-weight: bold;
+    color: rgb(66, 112, 164);
+}
+li:nth-child(even){
+    border-left: 1px solid var(--borderColor);
+}
+.box__avt{
+    border-right: solid var(--borderColor);
+}
+.box__info__mess{
+    color: rgb(129, 152, 196);
+    padding-top: 0;
+    flex-grow: 2;
+    /* border-top: 1px solid var(--borderColor); */
+    border-bottom: 1px solid var(--borderColor);
+}
+.box__info__name{
+    font-weight: bold;
+    font-size: 18px;
+}
+.box__info__rep{
+    color: rgb(91, 95, 104);
+    padding: 0;
+    cursor: pointer;
+}
+.appearAnimation{
+    animation-name: Appear;
+    animation-duration: 1s;
+    animation-timing-function: ease-out;
+}
+.turnDarkAnimation{
+    animation-name: TurnDark;
+    animation-duration: 1s;
+    animation-timing-function: ease-out;
+}
+.white{
+    color: white;
+}
+.invisible{
+    display: none;
+}
+@keyframes Appear{
+    from{opacity: 0;}
+    to{opacity: 100%;}
+}
+@keyframes TurnDark{
+    from{background-color: white;}
+    to{background-color: rgb(22, 22, 22);}
+}
+.special{
+    font-size: 43px;
+    animation-name: Appear;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    text-align: center;
+}
+@media screen and (max-width: 550px) {
+    img{
+        width: 100px
+    }
+    .box__info__mess, .box__info__rep{
+        font-size: 13px;
+    }
+}
